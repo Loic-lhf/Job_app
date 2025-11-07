@@ -201,6 +201,7 @@ def cnrs_list(fetch_since):
     soup = BeautifulSoup(page.content, "html.parser")
 
     df = pd.read_html(str(soup.find_all("table")), parse_dates=["Date de parution"])[0]
+    df["Date de parution"] = pd.to_datetime(df["Date de parution"], format="%d/%m/%Y") # just to be sure you know ? I have seen bugs sometimes idk why.
 
     # get all links separatly
     links = ["https://emploi.cnrs.fr"+link.get("href") for link in soup.find_all("table")[0].find_all("a", itemprop="url")]
@@ -588,7 +589,7 @@ def specifics_list():
     return pd.DataFrame.from_dict(jobs, orient='index')
 
 def concours_alert():
-    # CNRS : usually starts in June, show message if within 30 days.
+    # CNRS : usually starts in June, show message if we are within 30 days.
     if (datetime.today()-datetime(datetime.today().year,6,1) < timedelta(days=30)):
         # stop showing it if out of date
         if not (datetime.today() > datetime(datetime.today().year,8,1)):

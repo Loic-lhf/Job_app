@@ -25,7 +25,10 @@ colors = {
 
 #%%## Main #####
 if __name__ == "__main__":
-    process = subprocess.run(["python", "fetcher.py"])
+    try:
+        process = subprocess.run(["python", "fetcher.py"], check=True)
+    except:
+        raise ValueError("Fetcher.py script encountered a bug.")
 
     # Load the job offers DataFrame
     df_offers = pd.read_csv(
